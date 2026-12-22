@@ -40,7 +40,9 @@ jobs:
 
   watchos:
     name: watchOS build
-    runs-on: macos-15
+    # macos-13 is the Intel pool: separate capacity from the arm64 runners,
+    # which frequently cannot be acquired during busy hours.
+    runs-on: macos-13
     steps:
       - uses: actions/checkout@v4
 
