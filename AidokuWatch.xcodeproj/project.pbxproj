@@ -208,273 +208,273 @@
 		847C90F64BF5A8201EAD0101 /* AidokuWatch */ = {
 			isa = PBXGroup;
 			children = (
-				8D2714F4773BB9921D1DB12D /* App */,
-				016E30CB5F8EDD321E76901D /* Archive */,
-				5E5B3C78A6EACE8D83A0FBC3 /* Core */,
-				CFBF589B8EF8E6BB584F4931 /* Downloads */,
-				04C338EBB7C5A869084202DC /* Images */,
-				D8E5A11BD5F864EE629A1AC9 /* Models */,
-				6285AD6D071BC05C1055771E /* Notifications */,
-				DF2AC4ECD73572A60B0EDBCD /* Reader */,
-				A811D5B0369BD6253605E9C4 /* Repositories */,
-				48CA58660773877411D1AC67 /* Settings */,
-				E3979A00B342773BC684B485 /* Sources */,
-				0C1EA41556027E484990A963 /* Storage */,
-				65091B77BDB4F7E403798597 /* Sync */,
-				0A97D102FDB831C8B2C717EC /* Trackers */,
-				E17D61559243B7C00EF40E80 /* Views */,
-				25BB4998C19354F72483D78E /* Assets.xcassets */,
-				557A3F138257C5EF2B55BF22 /* Info.plist */,
+				D1D0524B025E57AFFF263442 /* App */,
+				92424288C947FD610ECE13D1 /* Archive */,
+				35D315DEBBF45F223B169A61 /* Core */,
+				93D332378E0E7F3914A5765A /* Downloads */,
+				B9E12DD1E1FCF1B84FB459F8 /* Images */,
+				A1C86A29E589D48EC70B6A32 /* Models */,
+				2646FB40C2F27F2C0CCCC3B8 /* Notifications */,
+				5E69BB166F59D17CA8C912B4 /* Reader */,
+				6154F1F25656E6024DD07D71 /* Repositories */,
+				D0CA17BBA4161446FC3D6EE6 /* Settings */,
+				420CFB359C2A33DC60BFB328 /* Sources */,
+				28A008544C936628384F2DAC /* Storage */,
+				A048B451618A9126A5DFC705 /* Sync */,
+				9841A75CBC860F9321B9AB44 /* Trackers */,
+				38DF21AEF4612506D6BE5CBE /* Views */,
+				A790BB479B2477E3A634A1EB /* Assets.xcassets */,
+				B15A13ACECE86FF5B996CE6C /* Info.plist */,
 			);
 			path = AidokuWatch;
 			sourceTree = "<group>";
 		};
-		8D2714F4773BB9921D1DB12D /* App */ = {
+		D1D0524B025E57AFFF263442 /* App */ = {
 			isa = PBXGroup;
 			children = (
-				8223780E5F62F4225D96FE0F /* AidokuWatchApp.swift */,
-				C3730EED4C03B577B69FF11F /* AppDelegate.swift */,
-				9084DBFF1002594C17C0239B /* AppEnvironment.swift */,
-				44C6DB26071F3B5CF7A64047 /* RootView.swift */,
+				C2134298ED21108DEE6DCB7D /* AidokuWatchApp.swift */,
+				4EFFD1BDB68CEA80E4024525 /* AppDelegate.swift */,
+				315CA9F2F4F62984EEBC1B13 /* AppEnvironment.swift */,
+				9740FBDFEAB1CBBE29CF2E18 /* RootView.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
 		};
-		016E30CB5F8EDD321E76901D /* Archive */ = {
+		92424288C947FD610ECE13D1 /* Archive */ = {
 			isa = PBXGroup;
 			children = (
-				97C3580F381D219F06A55B81 /* ComicInfo.swift */,
-				0229402707B27261C50C8845 /* EPUBParser.swift */,
-				7D5DAB68A59BA4023CD05831 /* Inflater.swift */,
-				D68BEF744CE7FDE5E30A67EC /* ZipArchive.swift */,
+				0A5409989A88508D3784FCC6 /* ComicInfo.swift */,
+				CF8DD1360F4DF961CABF3213 /* EPUBParser.swift */,
+				C2C88B376A9D48FE6A875AA1 /* Inflater.swift */,
+				1484161D38274EC5EE7A00F3 /* ZipArchive.swift */,
 			);
 			path = Archive;
 			sourceTree = "<group>";
 		};
-		5E5B3C78A6EACE8D83A0FBC3 /* Core */ = {
+		35D315DEBBF45F223B169A61 /* Core */ = {
 			isa = PBXGroup;
 			children = (
-				4813410AE975CBC9AF4FA6E9 /* FileImportManager.swift */,
-				2D37543676AEB088C151688B /* Formatters.swift */,
-				AF2C76C04441DB323812967D /* HTTPClient.swift */,
-				04817275BC525441335CED6A /* Haptics.swift */,
-				9D71EEDCC42ECA4C737EB76C /* Keychain.swift */,
-				2477E8B03D357763D994F82D /* Log.swift */,
-				BF84F4B8303FA499E3564289 /* PlatformCompat.swift */,
-				9EED287CB8F9B470715F7A0F /* StableHash.swift */,
+				8E90EE4857BF0EFA47CA2E0A /* FileImportManager.swift */,
+				2780DB6E726970D1F3DFD7CA /* Formatters.swift */,
+				5BB9D5616D0E081D41FD5A50 /* HTTPClient.swift */,
+				1EE5BFD782786B62B78869D8 /* Haptics.swift */,
+				EE7AF5456162144D1EF98904 /* Keychain.swift */,
+				92E092BD61CED1AC7747A675 /* Log.swift */,
+				B4AE8C7244F317272E2EDF47 /* PlatformCompat.swift */,
+				E6813CBF814557E4187F0236 /* StableHash.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
 		};
-		CFBF589B8EF8E6BB584F4931 /* Downloads */ = {
+		93D332378E0E7F3914A5765A /* Downloads */ = {
 			isa = PBXGroup;
 			children = (
-				43BA444E0C94A6A76C1DFF2C /* DownloadManager.swift */,
-				65EAE7CA8F196D89D867F254 /* DownloadStore.swift */,
+				3919E1CA2AC27B7ED500E0AF /* DownloadManager.swift */,
+				05E1BD895E43636C64EE1A66 /* DownloadStore.swift */,
 			);
 			path = Downloads;
 			sourceTree = "<group>";
 		};
-		04C338EBB7C5A869084202DC /* Images */ = {
+		B9E12DD1E1FCF1B84FB459F8 /* Images */ = {
 			isa = PBXGroup;
 			children = (
-				0E7487F0F787948D1444C824 /* ImageCacheManager.swift */,
-				B1580C5547B39A0104BCFB0D /* ImageDownsampler.swift */,
+				1A87D2E1459742A8F88C38E1 /* ImageCacheManager.swift */,
+				B5AF9BFA4214768EE626541F /* ImageDownsampler.swift */,
 			);
 			path = Images;
 			sourceTree = "<group>";
 		};
-		D8E5A11BD5F864EE629A1AC9 /* Models */ = {
+		A1C86A29E589D48EC70B6A32 /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				AD44EF978E88444EB26AAD5A /* MangaModels.swift */,
+				46DF130E93FE75D7A80E490F /* MangaModels.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
 		};
-		6285AD6D071BC05C1055771E /* Notifications */ = {
+		2646FB40C2F27F2C0CCCC3B8 /* Notifications */ = {
 			isa = PBXGroup;
 			children = (
-				F748FF57DF648350F731556B /* BackgroundRefresh.swift */,
-				AC9835A821A9338E26D0AFBC /* NotificationManager.swift */,
+				B336A504B99F28D2584BD449 /* BackgroundRefresh.swift */,
+				15315C4E505B07110E1B6E1D /* NotificationManager.swift */,
 			);
 			path = Notifications;
 			sourceTree = "<group>";
 		};
-		DF2AC4ECD73572A60B0EDBCD /* Reader */ = {
+		5E69BB166F59D17CA8C912B4 /* Reader */ = {
 			isa = PBXGroup;
 			children = (
-				DE8E9677454436C398CB84A2 /* MangaReaderModel.swift */,
-				0A6915DC47ACE2B7F56A8409 /* ReaderChapterListView.swift */,
-				A0C4DC1F6574EA6F2CE66EDE /* ReaderControlsView.swift */,
-				90385EA2FA215C28C858F2A1 /* ReaderPageView.swift */,
-				2F8FFD24A69979EA2CA30ACB /* ReaderPagedView.swift */,
-				2B60EF337E44B5AB941FEA78 /* ReaderTransitionView.swift */,
-				7007E7A2600E53DA1B2B00E3 /* ReaderView.swift */,
-				5DB715753B35FF5FF18C0AC0 /* ReaderWebtoonView.swift */,
+				A160948890B11BF9B4C89764 /* MangaReaderModel.swift */,
+				A7AB41CB40EC6E0D2952633A /* ReaderChapterListView.swift */,
+				94FC6C018D86BDD8F3141110 /* ReaderControlsView.swift */,
+				9C6920FA0536C1355028FE54 /* ReaderPageView.swift */,
+				F16367832608975F81E9DD75 /* ReaderPagedView.swift */,
+				D04FA3BC995D9220A40F954B /* ReaderTransitionView.swift */,
+				7564B050F88E0015DA94BC6A /* ReaderView.swift */,
+				D4116ADCE387E83D619BD376 /* ReaderWebtoonView.swift */,
 			);
 			path = Reader;
 			sourceTree = "<group>";
 		};
-		A811D5B0369BD6253605E9C4 /* Repositories */ = {
+		6154F1F25656E6024DD07D71 /* Repositories */ = {
 			isa = PBXGroup;
 			children = (
-				7FEB7E37DA01F090E0E8F31C /* CategoryManager.swift */,
-				2516678DACFCB013C1F4FE66 /* ChapterManager.swift */,
-				15FED0C4A1242FCF997607B6 /* MangaLibraryManager.swift */,
-				BD51338CD82C2669AC67B52D /* MangaRepository.swift */,
-				B5B9F99F2F43F69990B8AB07 /* ReadingHistoryManager.swift */,
-				6F7D1094924786070B46BA17 /* UpdateManager.swift */,
+				C431C4B046D8F2E6F551D630 /* CategoryManager.swift */,
+				962DE5B7ABACB644CCDD8EC1 /* ChapterManager.swift */,
+				6A2E61C7596FF241CCEFD212 /* MangaLibraryManager.swift */,
+				853B2544FD5C68D58ACB876A /* MangaRepository.swift */,
+				1DF6D3017FAC3489DEDBC57E /* ReadingHistoryManager.swift */,
+				E5644425A6BF1EC25D71F050 /* UpdateManager.swift */,
 			);
 			path = Repositories;
 			sourceTree = "<group>";
 		};
-		48CA58660773877411D1AC67 /* Settings */ = {
+		D0CA17BBA4161446FC3D6EE6 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
-				972AC9DE4EE675DDB43B3B42 /* SettingsManager.swift */,
-				444B6CEFD6EAB4A186125E69 /* SettingsModels.swift */,
+				50AE41E04137644AC8DF1799 /* SettingsManager.swift */,
+				5FD265D521DCC228AE04D816 /* SettingsModels.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
 		};
-		E3979A00B342773BC684B485 /* Sources */ = {
+		420CFB359C2A33DC60BFB328 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
-				6832D255D6865118B5D15CE6 /* KavitaSource.swift */,
-				DF25EFB07288F475D8E3C549 /* KomgaSource.swift */,
-				06A546F66F0AEBD70B07C883 /* LocalFileSource.swift */,
-				3B62176641914D307D410E71 /* MangaSource.swift */,
-				C2D5E0C0478586EE138DADE8 /* OPDSSource.swift */,
-				397BA5F07C2B3CE3EC9CDAC7 /* SourceManager.swift */,
-				DD4DF5FBFC7DE7570556E00D /* SuwayomiSource.swift */,
+				F068F39A0BEB8B4AA108D921 /* KavitaSource.swift */,
+				17D88935BA03A646A2C70B2A /* KomgaSource.swift */,
+				073CF9A8C89169204665DF69 /* LocalFileSource.swift */,
+				5F12D37E6B04EBCC040F886F /* MangaSource.swift */,
+				24F01438B0AA0DF37D3AE7BE /* OPDSSource.swift */,
+				19C8FAAB2B74A06EC049EF0B /* SourceManager.swift */,
+				491FEE14397BBFFFF58F315E /* SuwayomiSource.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
 		};
-		0C1EA41556027E484990A963 /* Storage */ = {
+		28A008544C936628384F2DAC /* Storage */ = {
 			isa = PBXGroup;
 			children = (
-				23D1199CCE40EC974029DA79 /* DatabaseStatement.swift */,
-				0CCF89774FDB4E4E0608EA8F /* FileStore.swift */,
-				39D49F99D117343E06FBA29F /* Schema.swift */,
-				7D1456A6D7139F7767548533 /* WatchDatabase.swift */,
+				2CF9F98391921E0603FB51A6 /* DatabaseStatement.swift */,
+				AB5A5A70BB386604C54B3AE1 /* FileStore.swift */,
+				B8CFA58BB7D93D13061151CE /* Schema.swift */,
+				8C658D5FF501331F39D84830 /* WatchDatabase.swift */,
 			);
 			path = Storage;
 			sourceTree = "<group>";
 		};
-		65091B77BDB4F7E403798597 /* Sync */ = {
+		A048B451618A9126A5DFC705 /* Sync */ = {
 			isa = PBXGroup;
 			children = (
-				FD3FC79D1949769E62881929 /* AidokuBackup.swift */,
-				D23A400FFA80943750D929F2 /* SyncManager.swift */,
-				6A0853745975BA797998B8DA /* SyncModels.swift */,
+				8F93E24E5869325BBDB9F945 /* AidokuBackup.swift */,
+				013F7AE00A3C8C70EEC72F57 /* SyncManager.swift */,
+				A0EDCBA6F8BC4B608C1B27FE /* SyncModels.swift */,
 			);
 			path = Sync;
 			sourceTree = "<group>";
 		};
-		0A97D102FDB831C8B2C717EC /* Trackers */ = {
+		9841A75CBC860F9321B9AB44 /* Trackers */ = {
 			isa = PBXGroup;
 			children = (
-				1C8521027D5A47A01A7EEC69 /* AniListTracker.swift */,
-				D718B5D564922E90D83B4867 /* BangumiTracker.swift */,
-				CE3A6F979C81E9E7C0797E28 /* MyAnimeListTracker.swift */,
-				213B7C847F74AC11970C03E0 /* ShikimoriTracker.swift */,
-				87C630D477F1216B749B5980 /* TrackerHTTP.swift */,
-				63DAD2B37072541277E94C50 /* TrackerManager.swift */,
-				1A8EE6C8F007D0C98C81D771 /* TrackerModels.swift */,
+				C8D4222A774ECE2F552B4587 /* AniListTracker.swift */,
+				6909712805F733413BF24051 /* BangumiTracker.swift */,
+				92EE2C592AF3223C09CEBC57 /* MyAnimeListTracker.swift */,
+				0C5FECCD48DAE6E4ACC53FB2 /* ShikimoriTracker.swift */,
+				AF88C8223402F3C26AF59017 /* TrackerHTTP.swift */,
+				814F46F7B4D28510F4B433F2 /* TrackerManager.swift */,
+				63B9CB3CDC30AE234C1A650C /* TrackerModels.swift */,
 			);
 			path = Trackers;
 			sourceTree = "<group>";
 		};
-		E17D61559243B7C00EF40E80 /* Views */ = {
+		38DF21AEF4612506D6BE5CBE /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				C8A113ABA9D0255AA1AFFAEF /* Browse */,
-				CCEA4A71072D587CA8AFA8BE /* Downloads */,
-				92B77179F4F1C10CFD82146B /* History */,
-				9F906777EE8B14BEA0AFF661 /* Home */,
-				0C86538A013285F4793A7927 /* Library */,
-				D4A87918AE235D5C4E7CC3B9 /* Manga */,
-				BCC482A303DACA1D9268BCB5 /* Settings */,
-				EDB5F144A32BEC2E5D3BA46F /* Shared */,
+				1018359C43CDBB0443EFD5FF /* Browse */,
+				1518BBAD3AD4CDB505D0AE59 /* Downloads */,
+				396E6DB2721C3EE2F8492723 /* History */,
+				F8B2B8769456F41ED54C8DA0 /* Home */,
+				12A6E7C79CDC1A45C5504986 /* Library */,
+				039BFBE2EFCC04227C1455A2 /* Manga */,
+				0D7626413CCF860C82715CA5 /* Settings */,
+				F4F2BA776A0C7F929FA2D0A5 /* Shared */,
 			);
 			path = Views;
 			sourceTree = "<group>";
 		};
-		C8A113ABA9D0255AA1AFFAEF /* Browse */ = {
+		1018359C43CDBB0443EFD5FF /* Browse */ = {
 			isa = PBXGroup;
 			children = (
-				7EEE045059B4D8C47AAE03AB /* BrowseView.swift */,
-				C8AB824383B05FF222DA16B4 /* ImportView.swift */,
-				728A0EE14849EF7D51A2602A /* SourceBrowseView.swift */,
+				F77E97CC4605515033BE5C01 /* BrowseView.swift */,
+				4C9A1F239E84F793DA4F6350 /* ImportView.swift */,
+				F5167D7E5726DD1C37D82E3E /* SourceBrowseView.swift */,
 			);
 			path = Browse;
 			sourceTree = "<group>";
 		};
-		CCEA4A71072D587CA8AFA8BE /* Downloads */ = {
+		1518BBAD3AD4CDB505D0AE59 /* Downloads */ = {
 			isa = PBXGroup;
 			children = (
-				5C1DF1FB8768C9C1F1FC9879 /* DownloadsView.swift */,
+				ED4A2D826CE3A02C099CF25C /* DownloadsView.swift */,
 			);
 			path = Downloads;
 			sourceTree = "<group>";
 		};
-		92B77179F4F1C10CFD82146B /* History */ = {
+		396E6DB2721C3EE2F8492723 /* History */ = {
 			isa = PBXGroup;
 			children = (
-				F46365861E2185C3C3A33897 /* HistoryView.swift */,
+				4590922613AE8448AC32CF9E /* HistoryView.swift */,
 			);
 			path = History;
 			sourceTree = "<group>";
 		};
-		9F906777EE8B14BEA0AFF661 /* Home */ = {
+		F8B2B8769456F41ED54C8DA0 /* Home */ = {
 			isa = PBXGroup;
 			children = (
-				031AF748B44D25C7649AC2AE /* HomeView.swift */,
+				14A773F1728165ECA33C12AD /* HomeView.swift */,
 			);
 			path = Home;
 			sourceTree = "<group>";
 		};
-		0C86538A013285F4793A7927 /* Library */ = {
+		12A6E7C79CDC1A45C5504986 /* Library */ = {
 			isa = PBXGroup;
 			children = (
-				D1A1FF8BC067981FA39CC38A /* LibraryFilterSheet.swift */,
-				D56F0764BA7CFEEFA9F53C13 /* LibraryView.swift */,
+				DAD0076E48F1D3C2F128052A /* LibraryFilterSheet.swift */,
+				BF0AC45F9F176826FF2AD88D /* LibraryView.swift */,
 			);
 			path = Library;
 			sourceTree = "<group>";
 		};
-		D4A87918AE235D5C4E7CC3B9 /* Manga */ = {
+		039BFBE2EFCC04227C1455A2 /* Manga */ = {
 			isa = PBXGroup;
 			children = (
-				2C43ADA5F6097652EA2D961E /* MangaCategorySheet.swift */,
-				B85190BF4B319277634B1980 /* MangaDetailModel.swift */,
-				7527A90F825D4B9F38B0B0AA /* MangaDetailView.swift */,
-				67A93067CA6883DF80F7CCC8 /* MangaTrackingView.swift */,
+				44640B8EB9A1DAA8DB71B802 /* MangaCategorySheet.swift */,
+				56E985EE54D30F7A544EB794 /* MangaDetailModel.swift */,
+				11E88F29E224945A3E7CE65B /* MangaDetailView.swift */,
+				BEF22303F34B546567422248 /* MangaTrackingView.swift */,
 			);
 			path = Manga;
 			sourceTree = "<group>";
 		};
-		BCC482A303DACA1D9268BCB5 /* Settings */ = {
+		0D7626413CCF860C82715CA5 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
-				C4BCB4E42B8F75E9FC51C7AA /* AboutView.swift */,
-				715F700E1239A4F1F07AD0D0 /* DownloadSettingsView.swift */,
-				F2EA1502737057918F4C661F /* NotificationSettingsView.swift */,
-				6B65555FE5CAD9D3501C389B /* ReaderSettingsView.swift */,
-				7F3B5147F1E991CB3493C31A /* SettingsBindings.swift */,
-				05FE344BADECFA09FF50FD33 /* SettingsView.swift */,
-				0A83D8FD734714EAC9B4BB7E /* SourcesSettingsView.swift */,
-				928A508ACB2EDD3A8D21B744 /* TrackersSettingsView.swift */,
+				34429C36A8FC7D0330FE36BE /* AboutView.swift */,
+				A9D068EF5BC50817659286E2 /* DownloadSettingsView.swift */,
+				E62A617C9C3E973F56E2DCA3 /* NotificationSettingsView.swift */,
+				D420B37F6253D0E2450CE8CD /* ReaderSettingsView.swift */,
+				BF62FF47ACCDF83CC09E2D1A /* SettingsBindings.swift */,
+				5B85048BAB36F5F2FFEB60F4 /* SettingsView.swift */,
+				FF59B4EBF17CA98A74FD3897 /* SourcesSettingsView.swift */,
+				F2FBD27FB2C42D8189E9DB20 /* TrackersSettingsView.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
 		};
-		EDB5F144A32BEC2E5D3BA46F /* Shared */ = {
+		F4F2BA776A0C7F929FA2D0A5 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
-				D39F0544B7444635AC341E01 /* Components.swift */,
+				5251397ACD426D82721C8D8C /* Components.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";

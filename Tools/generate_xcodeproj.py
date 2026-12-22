@@ -166,13 +166,17 @@ def main():
     out.append("\t\t%s /* %s */ = {" % (uid("group:" + PROJECT_NAME), PROJECT_NAME))
     out.append("\t\t\tisa = PBXGroup;")
     out.append("\t\t\tchildren = (")
-    for child_id, child_name in render_group_children(tree, PROJECT_NAME):
+    # File reference IDs are keyed by the path relative to AidokuWatch/ (the
+    # same key the PBXFileReference section uses), so the group tree must use
+    # that prefix too - otherwise every child points at a dangling ID and
+    # Xcode resolves all sources against the project root.
+    for child_id, child_name in render_group_children(tree, ""):
         out.append("\t\t\t\t%s /* %s */," % (child_id, child_name))
     out.append("\t\t\t);")
     out.append("\t\t\tpath = %s;" % PROJECT_NAME)
     out.append("\t\t\tsourceTree = \"<group>\";")
     out.append("\t\t};")
-    render_groups(tree, PROJECT_NAME, "\t\t", out)
+    render_groups(tree, "", "\t\t", out)
     out.append("/* End PBXGroup section */")
 
     # Native target
