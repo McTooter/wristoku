@@ -50,6 +50,7 @@
 		FFA8222F15A5245B095AAB9E /* KomgaSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17D88935BA03A646A2C70B2A /* KomgaSource.swift */; };
 		B3B9C0E561027D572A7D27A2 /* LocalFileSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 073CF9A8C89169204665DF69 /* LocalFileSource.swift */; };
 		FAB064E5EDB18440109B2938 /* MangaSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F12D37E6B04EBCC040F886F /* MangaSource.swift */; };
+		ABB26C81CF33E716CFC472DC /* OPDSSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24F01438B0AA0DF37D3AE7BE /* OPDSSource.swift */; };
 		F1E4916F90B0981D62AA77DB /* SourceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19C8FAAB2B74A06EC049EF0B /* SourceManager.swift */; };
 		B52F613FDE1C6ECCB9099911 /* SuwayomiSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 491FEE14397BBFFFF58F315E /* SuwayomiSource.swift */; };
 		247BFC2FBAD7EA0FEC695286 /* DatabaseStatement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CF9F98391921E0603FB51A6 /* DatabaseStatement.swift */; };
@@ -136,6 +137,7 @@
 		17D88935BA03A646A2C70B2A /* KomgaSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KomgaSource.swift; sourceTree = "<group>"; };
 		073CF9A8C89169204665DF69 /* LocalFileSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalFileSource.swift; sourceTree = "<group>"; };
 		5F12D37E6B04EBCC040F886F /* MangaSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MangaSource.swift; sourceTree = "<group>"; };
+		24F01438B0AA0DF37D3AE7BE /* OPDSSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OPDSSource.swift; sourceTree = "<group>"; };
 		19C8FAAB2B74A06EC049EF0B /* SourceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SourceManager.swift; sourceTree = "<group>"; };
 		491FEE14397BBFFFF58F315E /* SuwayomiSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuwayomiSource.swift; sourceTree = "<group>"; };
 		2CF9F98391921E0603FB51A6 /* DatabaseStatement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseStatement.swift; sourceTree = "<group>"; };
@@ -343,6 +345,7 @@
 				DF25EFB07288F475D8E3C549 /* KomgaSource.swift */,
 				06A546F66F0AEBD70B07C883 /* LocalFileSource.swift */,
 				3B62176641914D307D410E71 /* MangaSource.swift */,
+				C2D5E0C0478586EE138DADE8 /* OPDSSource.swift */,
 				397BA5F07C2B3CE3EC9CDAC7 /* SourceManager.swift */,
 				DD4DF5FBFC7DE7570556E00D /* SuwayomiSource.swift */,
 			);
@@ -587,6 +590,7 @@
 				FFA8222F15A5245B095AAB9E /* KomgaSource.swift in Sources */,
 				B3B9C0E561027D572A7D27A2 /* LocalFileSource.swift in Sources */,
 				FAB064E5EDB18440109B2938 /* MangaSource.swift in Sources */,
+				ABB26C81CF33E716CFC472DC /* OPDSSource.swift in Sources */,
 				F1E4916F90B0981D62AA77DB /* SourceManager.swift in Sources */,
 				B52F613FDE1C6ECCB9099911 /* SuwayomiSource.swift in Sources */,
 				247BFC2FBAD7EA0FEC695286 /* DatabaseStatement.swift in Sources */,

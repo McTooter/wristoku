@@ -2,7 +2,7 @@ import Foundation
 import Combine
 
 enum SourceType: String, CaseIterable {
-    case local, komga, kavita, suwayomi
+    case local, komga, kavita, suwayomi, opds
 
     var label: String {
         switch self {
@@ -10,6 +10,7 @@ enum SourceType: String, CaseIterable {
         case .komga: return "Komga"
         case .kavita: return "Kavita"
         case .suwayomi: return "Suwayomi"
+        case .opds: return "OPDS Catalog"
         }
     }
 
@@ -19,11 +20,12 @@ enum SourceType: String, CaseIterable {
         case .komga: return "server.rack"
         case .kavita: return "books.vertical"
         case .suwayomi: return "arrow.triangle.2.circlepath"
+        case .opds: return "list.bullet.rectangle"
         }
     }
 
     var needsServerURL: Bool { self != .local }
-    var needsCredentials: Bool { self == .komga || self == .kavita || self == .suwayomi }
+    var needsCredentials: Bool { self != .local }
     var helpText: String {
         switch self {
         case .local:
@@ -34,6 +36,8 @@ enum SourceType: String, CaseIterable {
             return "Connect to a Kavita server. Enter the server URL and an API key."
         case .suwayomi:
             return "Connect to a Suwayomi/Tachidesk server. Enter the server URL; credentials are optional."
+        case .opds:
+            return "Connect to an OPDS catalog (Calibre content server, Komga /opds, Kavita, COPS...). Enter the catalog URL; basic-auth credentials are optional."
         }
     }
 }
@@ -160,6 +164,8 @@ final class SourceManager: ObservableObject {
             adapter = KavitaSource(record: record, password: password(for: key))
         case .suwayomi:
             adapter = SuwayomiSource(record: record, password: password(for: key))
+        case .opds:
+            adapter = OPDSSource(record: record, password: password(for: key))
         }
         if let adapter = adapter { cache[key] = adapter }
         return adapter
