@@ -114,7 +114,7 @@ final class ImageCacheManager {
             if let hash = Self.diskKey(resource), FileManager.default.fileExists(atPath: diskURL(hash).path) {
                 let url = diskURL(hash)
                 decodeQueue.async {
-                    let image = autoreleasepool {
+                    let image: UIImage? = autoreleasepool {
                         guard let data = try? Data(contentsOf: url, options: .mappedIfSafe) else { return nil }
                         return ImageDownsampler.downsample(data: data, maxPixelSize: maxPixel)
                     }

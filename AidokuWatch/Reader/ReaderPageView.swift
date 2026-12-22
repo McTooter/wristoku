@@ -22,6 +22,9 @@ struct ReaderPageView: View {
     @State private var lastScale: CGFloat = 1
     @State private var offset: CGSize = .zero
     @State private var lastOffset: CGSize = .zero
+    @State private var lastTapTime = Date.distantPast
+    @State private var lastTapLocation = CGPoint.zero
+    @State private var pendingTap: DispatchWorkItem?
 
     var body: some View {
         Group {
@@ -36,11 +39,13 @@ struct ReaderPageView: View {
                     .clipped()
                     .contentShape(Rectangle())
                     .simultaneousGesture(pagedGesture)
-                    .simultaneousGesture(magnificationGesture)
             }
         }
         .onAppear(perform: load)
-        .onDisappear { request?.cancel() }
+        .onDisappear {
+            request?.cancel()
+            pendingTap?.cancel()
+        }
         .onChange(of: reloadID) { _ in load() }
     }
 
@@ -138,52 +143,57 @@ struct ReaderPageView: View {
 
     // MARK: - Gestures
 
+    // watchOS has no pinch gesture and MagnificationGesture is unavailable
+    // there. Zoom is driven by double tap; a single DragGesture handles pan
+    // while zoomed, horizontal page swipes, and single/double taps.
     private var pagedGesture: some Gesture {
-        ExclusiveGesture(TapGesture(count: 2), DragGesture(minimumDistance: 0))
-            .onChanged { value in
-                guard scale > 1, case .second(let drag) = value else { return }
+        DragGesture(minimumDistance: 0)
+            .onChanged { drag in
+                guard scale > 1 else { return }
                 offset = clampedOffset(CGSize(width: lastOffset.width + drag.translation.width,
                                               height: lastOffset.height + drag.translation.height))
             }
-            .onEnded { value in
-                switch value {
-                case .first:
-                    toggleZoom()
-                case .second(let drag):
-                    let dx = drag.translation.width
-                    let dy = drag.translation.height
-                    if scale > 1 {
-                        lastOffset = clampedOffset(offset)
-                        offset = lastOffset
-                    } else if abs(dx) > 30 && abs(dx) > abs(dy) {
-                        onNavigate(dx < 0 ? 1 : -1)
-                    } else if abs(dx) < 12 && abs(dy) < 12 {
-                        onTap(drag.location)
-                    }
-                }
+            .onEnded { drag in
+                handleDragEnded(drag)
             }
     }
 
-    private var magnificationGesture: some Gesture {
-        MagnificationGesture()
-            .onChanged { value in
-                guard settingsManager.settings.doubleTapZoom else { return }
-                scale = min(4, max(1, lastScale * value))
+    private func handleDragEnded(_ drag: DragGesture.Value) {
+        let dx = drag.translation.width
+        let dy = drag.translation.height
+
+        if abs(dx) < 12 && abs(dy) < 12 {
+            let now = Date()
+            let isDoubleTap = now.timeIntervalSince(lastTapTime) < 0.35
+                && abs(drag.location.x - lastTapLocation.x) < 30
+                && abs(drag.location.y - lastTapLocation.y) < 30
+            if isDoubleTap {
+                pendingTap?.cancel()
+                pendingTap = nil
+                lastTapTime = .distantPast
+                toggleZoom()
+                return
             }
-            .onEnded { _ in
-                lastScale = scale
-                if scale <= 1.01 {
-                    scale = 1
-                    lastScale = 1
-                    offset = .zero
-                    lastOffset = .zero
-                    onZoomChanged(false)
-                } else {
-                    offset = clampedOffset(offset)
-                    lastOffset = offset
-                    onZoomChanged(true)
-                }
+            lastTapTime = now
+            lastTapLocation = drag.location
+            if scale > 1 {
+                lastOffset = clampedOffset(offset)
+                offset = lastOffset
+                return
             }
+            let tap = DispatchWorkItem { onTap(drag.location) }
+            pendingTap?.cancel()
+            pendingTap = tap
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.36, execute: tap)
+            return
+        }
+
+        if scale > 1 {
+            lastOffset = clampedOffset(offset)
+            offset = lastOffset
+        } else if abs(dx) > 30 && abs(dx) > abs(dy) {
+            onNavigate(dx < 0 ? 1 : -1)
+        }
     }
 
     private func toggleZoom() {

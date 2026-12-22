@@ -35,8 +35,8 @@ struct ReaderSettingsView: View {
                 Toggle("Invert tap zones", isOn: settings.binding(\.tapZonesInverted))
                 Toggle("Page number", isOn: settings.binding(\.showPageNumber))
                 Toggle("Haptics", isOn: settings.binding(\.hapticsEnabled))
-                Stepper("Auto-scroll \(Int(settings.settings.autoScrollSpeed))",
-                        value: speedBinding, in: 10...120, step: 10)
+                WatchStepper(title: "Auto-scroll \(Int(settings.settings.autoScrollSpeed))",
+                             value: speedBinding, range: 10...120, step: 10)
             }
 
             Section(header: Text("Appearance")) {
@@ -50,7 +50,9 @@ struct ReaderSettingsView: View {
             Section(header: Text("Library")) {
                 Toggle("Chapters newest first",
                        isOn: Binding(get: { !settings.settings.chapterSortAscending },
-                                     set: { settings.update { $0.chapterSortAscending = !$0 } }))
+                                     set: { newestFirst in
+                                         settings.update { $0.chapterSortAscending = !newestFirst }
+                                     }))
             }
 
             Button("Done") {

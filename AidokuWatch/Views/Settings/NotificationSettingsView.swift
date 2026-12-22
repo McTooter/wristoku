@@ -19,15 +19,15 @@ struct NotificationSettingsView: View {
                     }
                 }
             ))
-            Stepper("Reminder \(settings.settings.readingReminderHour):00",
-                    value: settings.binding(\.readingReminderHour), in: 0...23)
+            WatchStepper(title: "Reminder \(settings.settings.readingReminderHour):00",
+                         value: settings.binding(\.readingReminderHour), range: 0...23)
                 .onChange(of: settings.settings.readingReminderHour) { hour in
                     if settings.settings.readingReminderEnabled {
                         NotificationManager.shared.scheduleReadingReminder(hour: hour)
                     }
                 }
-            Stepper("Check updates every \(settings.settings.updateCheckIntervalHours)h",
-                    value: settings.binding(\.updateCheckIntervalHours), in: 1...24)
+            WatchStepper(title: "Check updates every \(settings.settings.updateCheckIntervalHours)h",
+                         value: settings.binding(\.updateCheckIntervalHours), range: 1...24)
                 .onChange(of: settings.settings.updateCheckIntervalHours) { hours in
                     BackgroundRefresh.scheduleNext(intervalHours: hours)
                 }

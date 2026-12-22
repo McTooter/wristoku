@@ -50,7 +50,7 @@ final class SuwayomiSource: MangaSource {
 
     private func json(_ path: String, query: [URLQueryItem] = [],
                       completion: @escaping (Result<Any, Error>) -> Void) {
-        request(path, query: query) { result in
+        request(path: path, query: query) { result in
             switch result {
             case .failure(let error): completion(.failure(error))
             case .success(let response):

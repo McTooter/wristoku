@@ -181,8 +181,8 @@ struct TrackerRecordView: View {
                         Text(status.label).tag(status)
                     }
                 }
-                Stepper("Progress \(progress)", value: $progress, in: 0...100_000)
-                Stepper("Score \(score)", value: $score, in: 0...100)
+                WatchStepper(title: "Progress \(progress)", value: $progress, range: 0...100_000)
+                WatchStepper(title: "Score \(score)", value: $score, range: 0...100)
             }
             Button("Save & Sync") {
                 record.status = status

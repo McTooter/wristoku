@@ -174,3 +174,52 @@ struct CircleIconButton: View {
         .buttonStyle(.plain)
     }
 }
+
+/// watchOS 8-compatible replacement for SwiftUI.Stepper, which only ships
+/// with watchOS 9 and later. Two plain +/- buttons flank the title.
+struct WatchStepper: View {
+    let title: String
+    @Binding var value: Int
+    let range: ClosedRange<Int>
+    var step: Int = 1
+
+    private var canDecrease: Bool { value > range.lowerBound }
+    private var canIncrease: Bool { value < range.upperBound }
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Button(action: decrement) {
+                Image(systemName: "minus.circle.fill")
+                    .font(.title3)
+                    .frame(width: 28, height: 28)
+            }
+            .buttonStyle(.plain)
+            .disabled(!canDecrease)
+            .opacity(canDecrease ? 1 : 0.35)
+
+            Text(title)
+                .font(.footnote)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+
+            Button(action: increment) {
+                Image(systemName: "plus.circle.fill")
+                    .font(.title3)
+                    .frame(width: 28, height: 28)
+            }
+            .buttonStyle(.plain)
+            .disabled(!canIncrease)
+            .opacity(canIncrease ? 1 : 0.35)
+        }
+    }
+
+    private func decrement() {
+        Haptics.play(.tap)
+        value = max(range.lowerBound, value - max(1, step))
+    }
+
+    private func increment() {
+        Haptics.play(.tap)
+        value = min(range.upperBound, value + max(1, step))
+    }
+}

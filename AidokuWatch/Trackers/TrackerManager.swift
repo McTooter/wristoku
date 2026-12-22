@@ -76,7 +76,7 @@ final class TrackerManager: ObservableObject {
             $0.bind(4, record.remoteTitle)
             $0.bind(5, record.status.rawValue)
             $0.bind(6, Double(record.lastChapterRead))
-            $0.bind(7, record.score.map(Double.init))
+            $0.bind(7, record.score.map { Double($0) })
             $0.bind(8, record.updatedAt)
         }
         notifyChange()

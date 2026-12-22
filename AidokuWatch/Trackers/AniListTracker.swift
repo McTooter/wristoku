@@ -22,7 +22,7 @@ final class AniListTracker: TrackerService {
           }
         }
         """
-        graphQL(query: query, variables: ["search": title], token: token) { result in
+        graphQL(query, variables: ["search": title], token: token) { result in
             switch result {
             case .failure(let error):
                 TrackerHTTP.main(.failure(error), completion)
@@ -68,7 +68,7 @@ final class AniListTracker: TrackerService {
             "progress": Int(record.lastChapterRead)
         ]
         if let score = record.score { variables["score"] = Double(score) }
-        graphQL(query: mutation, variables: variables, token: token) { result in
+        graphQL(mutation, variables: variables, token: token) { result in
             TrackerHTTP.main(result.map { _ in () }, completion)
         }
     }

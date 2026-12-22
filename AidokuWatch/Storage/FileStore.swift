@@ -62,10 +62,8 @@ enum FileStore {
     /// Free space in bytes that the app may use without risking eviction.
     static func availableDiskSpace() -> Int64 {
         let home = URL(fileURLWithPath: NSHomeDirectory())
-        if let values = try? home.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]),
-           let capacity = values.volumeAvailableCapacityForImportantUsage {
-            return capacity
-        }
+        // volumeAvailableCapacityForImportantUsageKey is unavailable on watchOS,
+        // so only the standard capacity key is queried here.
         if let values = try? home.resourceValues(forKeys: [.volumeAvailableCapacityKey]),
            let capacity = values.volumeAvailableCapacity {
             return Int64(capacity)

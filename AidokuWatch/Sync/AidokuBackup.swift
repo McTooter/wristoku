@@ -335,8 +335,8 @@ enum AidokuBackup {
             for chapter in repository.chapters(mangaID: item.id, ascending: true) {
                 chapters.append([
                     "mangaId": item.id, "id": chapter.id, "chapterKey": chapter.key,
-                    "title": jsonValue(chapter.title), "volume": jsonValue(chapter.volume.map(Double.init)),
-                    "number": jsonValue(chapter.number.map(Double.init)), "scanlator": jsonValue(chapter.scanlator),
+                    "title": jsonValue(chapter.title), "volume": jsonValue(chapter.volume.map { Double($0) }),
+                    "number": jsonValue(chapter.number.map { Double($0) }), "scanlator": jsonValue(chapter.scanlator),
                     "lang": chapter.language,
                     "dateUploaded": jsonValue(chapter.dateUploaded.map { isoString($0) }),
                     "sourceOrder": chapter.sourceOrder
@@ -370,7 +370,7 @@ enum AidokuBackup {
         root["tracks"] = TrackerManager.shared.allTracks().map {
             ["mangaId": $0.mangaID, "trackerId": $0.trackerID, "remoteId": jsonValue($0.remoteID),
              "remoteTitle": jsonValue($0.remoteTitle), "status": $0.status.rawValue,
-             "lastChapterRead": Double($0.lastChapterRead), "score": jsonValue($0.score.map(Double.init)),
+             "lastChapterRead": Double($0.lastChapterRead), "score": jsonValue($0.score.map { Double($0) }),
              "updatedAt": isoString($0.updatedAt)]
         }
         if let settingsData = try? JSONEncoder().encode(SettingsManager.shared.settings),

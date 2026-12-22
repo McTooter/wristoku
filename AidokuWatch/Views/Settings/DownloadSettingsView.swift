@@ -10,8 +10,8 @@ struct DownloadSettingsView: View {
                     Text(quality.label).tag(quality)
                 }
             }
-            Stepper("Concurrent: \(settings.settings.maxConcurrentDownloads)",
-                    value: settings.binding(\.maxConcurrentDownloads), in: 1...2)
+            WatchStepper(title: "Concurrent: \(settings.settings.maxConcurrentDownloads)",
+                         value: settings.binding(\.maxConcurrentDownloads), range: 1...2)
             Toggle("Auto cleanup", isOn: settings.binding(\.autoCleanupDownloads))
             Toggle("Delete after reading", isOn: settings.binding(\.deleteDownloadAfterReading))
             Text("Series 3 is limited to one download at a time to keep memory low. Downloads pause automatically when storage runs out.")
@@ -56,8 +56,8 @@ struct StorageSettingsView: View {
                     refresh()
                 }
                 Button("Delete All Downloads") { confirmDeleteAll = true }
-                Stepper("Reserve \(settings.settings.storageReserveMB) MB",
-                        value: settings.binding(\.storageReserveMB), in: 100...2000, step: 100)
+                WatchStepper(title: "Reserve \(settings.settings.storageReserveMB) MB",
+                             value: settings.binding(\.storageReserveMB), range: 100...2000, step: 100)
             }
 
             Section(header: Text("Backups")) {
