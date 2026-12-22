@@ -77,13 +77,20 @@ final class ZipArchive {
 
         let diskNumber = tail.u16(eocd + 4)
         let centralDisk = tail.u16(eocd + 6)
-        let entryCount = Int(tail.u16(eocd + 10))
-        let centralSize = Int(tail.u32(eocd + 12))
-        let centralOffset = Int(tail.u32(eocd + 16))
+        let entryCountRaw = tail.u16(eocd + 10)
+        let centralSizeRaw = tail.u32(eocd + 12)
+        let centralOffsetRaw = tail.u32(eocd + 16)
 
         guard diskNumber == 0, centralDisk == 0 else { throw ZipError.invalidArchive }
-        if entryCount == 0xFFFF || centralSize == 0xFFFF_FFFF || centralOffset == 0xFFFF_FFFF {
+        if entryCountRaw == 0xFFFF || centralSizeRaw == 0xFFFF_FFFF || centralOffsetRaw == 0xFFFF_FFFF {
             throw ZipError.zip64Unsupported
+        }
+        // watchOS uses a 32-bit Int: UInt32 values above Int.max cannot be
+        // represented as byte counts, so reject them instead of trapping.
+        guard let entryCount = Int(exactly: entryCountRaw),
+              let centralSize = Int(exactly: centralSizeRaw),
+              let centralOffset = Int(exactly: centralOffsetRaw) else {
+            throw ZipError.invalidArchive
         }
 
         try handle.seek(toOffset: UInt64(centralOffset))
@@ -98,12 +105,12 @@ final class ZipArchive {
             let flags = directory.u16(offset + 8)
             let method = directory.u16(offset + 10)
             let crc = directory.u32(offset + 16)
-            var compressed = Int(directory.u32(offset + 20))
-            var uncompressed = Int(directory.u32(offset + 24))
+            let compressedRaw = directory.u32(offset + 20)
+            let uncompressedRaw = directory.u32(offset + 24)
             let nameLength = Int(directory.u16(offset + 28))
             let extraLength = Int(directory.u16(offset + 30))
             let commentLength = Int(directory.u16(offset + 32))
-            let localOffset = Int(directory.u32(offset + 42))
+            let localOffsetRaw = directory.u32(offset + 42)
 
             guard offset + 46 + nameLength <= directory.count else { throw ZipError.invalidArchive }
             let nameData = directory.subdata(in: (offset + 46)..<(offset + 46 + nameLength))
@@ -112,11 +119,15 @@ final class ZipArchive {
                 ?? "entry"
 
             // ZIP64 sizes would be 0xFFFFFFFF; reject clearly.
-            if compressed == 0xFFFF_FFFF || uncompressed == 0xFFFF_FFFF || localOffset == 0xFFFF_FFFF {
+            if compressedRaw == 0xFFFF_FFFF || uncompressedRaw == 0xFFFF_FFFF
+                || localOffsetRaw == 0xFFFF_FFFF {
                 throw ZipError.zip64Unsupported
             }
-            if compressed < 0 { compressed = 0 }
-            if uncompressed < 0 { uncompressed = 0 }
+            guard let compressed = Int(exactly: compressedRaw),
+                  let uncompressed = Int(exactly: uncompressedRaw),
+                  let localOffset = Int(exactly: localOffsetRaw) else {
+                throw ZipError.invalidArchive
+            }
 
             entries.append(Entry(name: name, method: method, flags: flags, crc32: crc,
                                  compressedSize: compressed, uncompressedSize: uncompressed,
