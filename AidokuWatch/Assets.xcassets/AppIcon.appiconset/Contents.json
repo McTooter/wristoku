@@ -1,0 +1,29 @@
+{
+  "images" : [
+    { "idiom" : "watch", "role" : "notificationCenter", "subtype" : "38mm", "scale" : "2x" },
+    { "idiom" : "watch", "role" : "companionSettings", "subtype" : "38mm", "scale" : "2x" },
+    { "idiom" : "watch", "role" : "appLauncher", "subtype" : "38mm", "scale" : "2x" },
+    { "idiom" : "watch", "role" : "quickLook", "subtype" : "38mm", "scale" : "2x" },
+    { "idiom" : "watch-marketing", "scale" : "1x", "size" : "1024x1024" },
+    { "idiom" : "watch", "role" : "notificationCenter", "subtype" : "40mm", "scale" : "2x" },
+    { "idiom" : "watch", "role" : "companionSettings", "subtype" : "40mm", "scale" : "2x" },
+    { "idiom" : "watch", "role" : "appLauncher", "subtype" : "40mm", "scale" : "2x" },
+    { "idiom" : "watch", "role" : "quickLook", "subtype" : "40mm", "scale" : "2x" },
+    { "idiom" : "watch", "role" : "notificationCenter", "subtype" : "42mm", "scale" : "2x" },
+    { "idiom" : "watch", "role" : "companionSettings", "subtype" : "42mm", "scale" : "2x" },
+    { "idiom" : "watch", "role" : "appLauncher", "subtype" : "42mm", "scale" : "2x" },
+    { "idiom" : "watch", "role" : "quickLook", "subtype" : "42mm", "scale" : "2x" },
+    { "idiom" : "watch", "role" : "notificationCenter", "subtype" : "44mm", "scale" : "2x" },
+    { "idiom" : "watch", "role" : "companionSettings", "subtype" : "44mm", "scale" : "2x" },
+    { "idiom" : "watch", "role" : "appLauncher", "subtype" : "44mm", "scale" : "2x" },
+    { "idiom" : "watch", "role" : "quickLook", "subtype" : "44mm", "scale" : "2x" },
+    { "idiom" : "watch", "role" : "notificationCenter", "subtype" : "45mm", "scale" : "2x" },
+    { "idiom" : "watch", "role" : "companionSettings", "subtype" : "45mm", "scale" : "2x" },
+    { "idiom" : "watch", "role" : "appLauncher", "subtype" : "45mm", "scale" : "2x" },
+    { "idiom" : "watch", "role" : "quickLook", "subtype" : "45mm", "scale" : "2x" }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
