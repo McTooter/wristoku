@@ -70,7 +70,14 @@ patches the shared scheme. It needs no third-party Python packages.
   `Tools/validate_inflate.py` (DEFLATE mirror), a check that regenerating the Xcode
   project produces no diff, and `Tools/check_project_refs.py` (every pbxproj ID
   resolves and every file reference is attached to a group).
-- **watchos** (macos-15): `xcodebuild -sdk watchsimulator -destination 'generic/platform=watchOS Simulator' CODE_SIGNING_ALLOWED=NO build`.
+- **watchos** (macos-15): builds a Release watchOS archive for
+  `generic/platform=watchOS` with `CODE_SIGNING_ALLOWED=NO`, wraps the `.app` in
+  `Payload/` and uploads the result as the `wristoku-unsigned-ipa` artifact
+  (`wristoku-unsigned.ipa`).
+
+The IPA is **unsigned** because no Apple Developer certificate or provisioning profile is
+stored in the repository. Re-sign it with your own Apple ID / developer team before
+installing (Xcode, Sideloadly, AltStore or a signed archive export).
 
 Push to GitHub and the workflow runs on every push to `main` and every pull request. To run
 the same checks locally: `python Tools/check_swift_syntax.py` and

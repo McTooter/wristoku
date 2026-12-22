@@ -39,22 +39,51 @@ jobs:
         run: python Tools/check_project_refs.py
 
   watchos:
-    name: watchOS build
-    # macos-13 is the Intel pool: separate capacity from the arm64 runners,
-    # which frequently cannot be acquired during busy hours.
-    runs-on: macos-13
+    name: watchOS IPA
+    # macos-13 was retired by GitHub in December 2025; macos-15 is the
+    # current arm64 image with a watchOS SDK.
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
       - name: Toolchain
         run: |
           xcodebuild -version
-          xcrun --sdk watchsimulator --show-sdk-version
+          xcrun --sdk watchos --show-sdk-version
 
-      - name: Build for the watchOS simulator (no signing)
+      - name: Build the watchOS archive (unsigned)
         run: |
+          set -o pipefail
           xcodebuild -project AidokuWatch.xcodeproj -scheme AidokuWatch \
-            -sdk watchsimulator \
-            -destination 'generic/platform=watchOS Simulator' \
+            -sdk watchos \
+            -configuration Release \
+            -destination 'generic/platform=watchOS' \
+            -archivePath "$RUNNER_TEMP/AidokuWatch.xcarchive" \
             CODE_SIGNING_ALLOWED=NO \
-            build
+            CODE_SIGNING_REQUIRED=NO \
+            archive
+
+      - name: Package the unsigned IPA
+        run: |
+          set -euo pipefail
+          ARCHIVE="$RUNNER_TEMP/AidokuWatch.xcarchive"
+          APP=$(find "$ARCHIVE/Products" -maxdepth 5 -type d -name '*.app' | head -n 1)
+          if [ -z "$APP" ]; then
+            echo "No .app found in archive:"
+            find "$ARCHIVE" -maxdepth 6 -print
+            exit 1
+          fi
+          echo "App bundle: $APP"
+          rm -rf "$RUNNER_TEMP/ipa"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$APP" "$RUNNER_TEMP/ipa/Payload/"
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$GITHUB_WORKSPACE/wristoku-unsigned.ipa" Payload)
+          unzip -l "$GITHUB_WORKSPACE/wristoku-unsigned.ipa"
+
+      - name: Upload the IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: wristoku-unsigned-ipa
+          path: wristoku-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
