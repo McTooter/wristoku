@@ -54,7 +54,7 @@ final class OPDSSource: MangaSource {
         var acquisition: (href: URL, type: String)? {
             links.first {
                 $0.rel.contains("acquisition") && !$0.type.contains("atom+xml")
-            }.map { ($0.href, $0.type) }
+            }.map { (href: $0.href, type: $0.type) }
         }
     }
 

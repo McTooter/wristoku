@@ -26,7 +26,7 @@
 | CategoryManager | `Repositories/CategoryManager` | Categories and memberships |
 | UpdateManager | `Repositories/UpdateManager` | New-chapter feed |
 | SourceManager | `Sources/SourceManager` | Configured sources, adapter construction |
-| Sources | `Sources/*` | `MangaSource` protocol; Local, Komga, Kavita, Suwayomi |
+| Sources | `Sources/*` | `MangaSource` protocol; Local, Komga, Kavita, Suwayomi, OPDS |
 | Archive | `Archive/*` | DEFLATE inflater, ZIP reader, EPUB, ComicInfo |
 | ImageCacheManager | `Images/ImageCacheManager` | Memory + disk cache, downsampling, archive reads |
 | MangaReader | `Reader/*` | Reading session state machine and UI |
