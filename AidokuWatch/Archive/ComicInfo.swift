@@ -34,7 +34,8 @@ enum TinyXML {
             let after = xml[range.upperBound...]
             guard let first = after.first, first == ">" || first == " " || first == "/" else { continue }
             guard let openEnd = xml[range.lowerBound...].firstIndex(of: ">") else { continue }
-            if xml[openEnd...].hasPrefix("/>") { continue }
+            // Self-closing tag: the character before ">" is "/".
+            if openEnd > range.lowerBound, xml[xml.index(before: openEnd)] == "/" { continue }
             let contentStart = xml.index(after: openEnd)
             guard let closeRange = xml.range(of: "</\(tag)>", options: [.caseInsensitive],
                                             range: contentStart..<xml.endIndex) else { continue }

@@ -112,11 +112,21 @@ enum Inflater {
         7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13
     ]
 
-    static func inflate(_ data: [UInt8], expectedSize: Int? = nil) throws -> [UInt8] {
+    /// Default ceiling for a single inflated entry. CBZ/EPUB pages are far
+    /// smaller; the cap only stops a corrupt or malicious stream (zip bomb)
+    /// from exhausting memory on a 512 MB watch.
+    static let defaultMaxOutputSize = 96 * 1024 * 1024
+
+    static func inflate(_ data: [UInt8], expectedSize: Int? = nil,
+                        maxOutputSize: Int = defaultMaxOutputSize) throws -> [UInt8] {
         var reader = BitReader(data: data)
         var output: [UInt8] = []
+        let limit: Int
         if let expectedSize = expectedSize, expectedSize > 0 {
+            limit = min(expectedSize, maxOutputSize)
             output.reserveCapacity(min(expectedSize, 64 * 1024 * 1024))
+        } else {
+            limit = maxOutputSize
         }
 
         var isFinal = false
@@ -131,6 +141,7 @@ enum Inflater {
                 guard length == (~inverse & 0xFFFF) else {
                     throw InflateError.corrupt("stored block length mismatch")
                 }
+                try ensureRoom(&output, count: length, limit: limit)
                 for _ in 0..<length {
                     output.append(UInt8(try reader.bits(8)))
                 }
@@ -142,9 +153,9 @@ enum Inflater {
                 for symbol in 280..<288 { lengths[symbol] = 8 }
                 let literal = try Huffman(lengths: lengths)
                 let distance = try Huffman(lengths: [Int](repeating: 5, count: 30))
-                try inflateBlock(&reader, literal: literal, distance: distance, into: &output)
+                try inflateBlock(&reader, literal: literal, distance: distance, into: &output, limit: limit)
             case 2:
-                try inflateDynamicBlock(&reader, into: &output)
+                try inflateDynamicBlock(&reader, into: &output, limit: limit)
             default:
                 throw InflateError.corrupt("invalid block type")
             }
@@ -156,7 +167,15 @@ enum Inflater {
         return output
     }
 
-    private static func inflateDynamicBlock(_ reader: inout BitReader, into output: inout [UInt8]) throws {
+    /// Rejects a block that would push the output past the memory ceiling.
+    private static func ensureRoom(_ output: inout [UInt8], count: Int, limit: Int) throws {
+        guard count <= limit - output.count else {
+            throw InflateError.corrupt("output exceeds the \(limit) byte limit")
+        }
+    }
+
+    private static func inflateDynamicBlock(_ reader: inout BitReader, into output: inout [UInt8],
+                                            limit: Int) throws {
         let literalCount = try reader.bits(5) + 257
         let distanceCount = try reader.bits(5) + 1
         let codeLengthCount = try reader.bits(4) + 4
@@ -202,14 +221,16 @@ enum Inflater {
         let distanceLengths = Array(lengths[literalCount..<(literalCount + distanceCount)])
         let literal = try Huffman(lengths: literalLengths)
         let distance = try Huffman(lengths: distanceLengths)
-        try inflateBlock(&reader, literal: literal, distance: distance, into: &output)
+        try inflateBlock(&reader, literal: literal, distance: distance, into: &output, limit: limit)
     }
 
     private static func inflateBlock(_ reader: inout BitReader, literal: Huffman,
-                                     distance: Huffman, into output: inout [UInt8]) throws {
+                                     distance: Huffman, into output: inout [UInt8],
+                                     limit: Int) throws {
         while true {
             let symbol = try literal.decode(&reader)
             if symbol < 256 {
+                try ensureRoom(&output, count: 1, limit: limit)
                 output.append(UInt8(symbol))
             } else if symbol == 256 {
                 return
@@ -227,6 +248,7 @@ enum Inflater {
                 guard back <= output.count else {
                     throw InflateError.corrupt("distance beyond output")
                 }
+                try ensureRoom(&output, count: length, limit: limit)
                 let start = output.count - back
                 for offset in 0..<length {
                     output.append(output[start + offset])

@@ -170,7 +170,11 @@ final class EPUBParser {
                     while remainder.count > maxCharacters {
                         let cut = remainder.index(remainder.startIndex, offsetBy: maxCharacters)
                         let window = remainder[..<cut]
-                        let splitAt = window.lastIndex(where: { ".!? ".contains($0) }) ?? cut
+                        // Never cut at the very start: that would make no
+                        // progress and loop forever on a page beginning with
+                        // punctuation.
+                        var splitAt = window.lastIndex(where: { ".!? ".contains($0) }) ?? cut
+                        if splitAt == remainder.startIndex { splitAt = cut }
                         pages.append(String(remainder[..<splitAt]))
                         remainder = String(remainder[splitAt...]).trimmingCharacters(in: .whitespaces)
                     }

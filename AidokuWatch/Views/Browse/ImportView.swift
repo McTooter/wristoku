@@ -9,13 +9,13 @@ struct ImportView: View {
     var body: some View {
         List {
             Section(header: Text("From URL")) {
-                TextField("https://â€¦/file.cbz", text: $urlText)
+                TextField("https://…/file.cbz", text: $urlText)
                     .font(.caption2)
                 Button {
                     importURL()
                 } label: {
                     if isWorking {
-                        HStack { ProgressView(); Text("Importingâ€¦").font(.footnote) }
+                        HStack { ProgressView(); Text("Importing…").font(.footnote) }
                     } else {
                         Label("Download & Import", systemImage: "arrow.down.circle")
                             .font(.footnote)

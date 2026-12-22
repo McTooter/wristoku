@@ -18,10 +18,19 @@ enum TrackerHTTP {
         try? JSONSerialization.data(withJSONObject: object, options: [])
     }
 
+    /// RFC 3986 unreserved characters are the only safe form-encoded set:
+    /// `.urlQueryAllowed` keeps `&`, `=` and `+`, which would split a value
+    /// into extra form fields.
+    private static let formAllowed: CharacterSet = {
+        var set = CharacterSet.alphanumerics
+        set.insert(charactersIn: "-._~")
+        return set
+    }()
+
     static func form(_ pairs: [(String, String)]) -> Data {
         let string = pairs.map { key, value in
-            let escapedKey = key.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? key
-            let escapedValue = value.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? value
+            let escapedKey = key.addingPercentEncoding(withAllowedCharacters: formAllowed) ?? key
+            let escapedValue = value.addingPercentEncoding(withAllowedCharacters: formAllowed) ?? value
             return escapedKey + "=" + escapedValue
         }.joined(separator: "&")
         return Data(string.utf8)

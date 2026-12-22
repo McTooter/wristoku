@@ -58,11 +58,15 @@ final class ZipArchive {
         guard let tail = try handle.read(upToCount: tailLength) else { throw ZipError.invalidArchive }
 
         // End Of Central Directory signature 0x06054b50, searched backwards.
+        // A candidate is only accepted when its comment length reaches exactly
+        // to the end of the file: the signature can also appear inside a
+        // ZIP comment, and a false match would read garbage as the directory.
         var eocdOffset: Int?
         if tailLength >= 22 {
             var index = tailLength - 22
             while index >= 0 {
-                if tail.u32(index) == 0x06054B50 {
+                if tail.u32(index) == 0x06054B50,
+                   index + 22 + Int(tail.u16(index + 20)) == tailLength {
                     eocdOffset = index
                     break
                 }
@@ -201,13 +205,18 @@ final class ZipArchive {
                 var rightNumber = 0
                 var leftDigits = 0
                 while i < left.count, CharacterSet.decimalDigits.contains(left[i]) {
-                    leftNumber = leftNumber * 10 + Int(left[i].value - 48)
+                    // Saturate instead of overflowing on absurdly long numbers.
+                    if leftNumber < Int.max / 10 {
+                        leftNumber = leftNumber * 10 + Int(left[i].value - 48)
+                    }
                     i += 1
                     leftDigits += 1
                 }
                 var rightDigits = 0
                 while j < right.count, CharacterSet.decimalDigits.contains(right[j]) {
-                    rightNumber = rightNumber * 10 + Int(right[j].value - 48)
+                    if rightNumber < Int.max / 10 {
+                        rightNumber = rightNumber * 10 + Int(right[j].value - 48)
+                    }
                     j += 1
                     rightDigits += 1
                 }

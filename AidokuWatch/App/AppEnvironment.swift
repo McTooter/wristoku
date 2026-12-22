@@ -22,6 +22,7 @@ final class AppEnvironment {
         SourceManager.shared.refresh()
         SourceManager.shared.ensureLocalSource()
         DownloadManager.shared.prepareAfterLaunch()
+        cleanupOrphanedDownloads()
         if SettingsManager.shared.settings.autoCleanupDownloads {
             DownloadManager.shared.cleanupCompleted()
         }
@@ -32,6 +33,20 @@ final class AppEnvironment {
             hour: SettingsManager.shared.settings.readingReminderHour)
         BackgroundRefresh.scheduleNext(
             intervalHours: SettingsManager.shared.settings.updateCheckIntervalHours)
+    }
+
+    /// Deletes download folders whose chapter no longer exists (a source
+    /// refresh can replace chapters, leaving manifests with no reader).
+    private func cleanupOrphanedDownloads() {
+        guard !DownloadStore.shared.allManifests().isEmpty else { return }
+        let chapterIDs = Set(MangaRepository.shared.allMangaIDs().flatMap { mangaID in
+            MangaRepository.shared.chapters(mangaID: mangaID).map { $0.id }
+        })
+        let removed = DownloadStore.shared.cleanupOrphans(existingChapterIDs: chapterIDs)
+        if removed > 0 {
+            Log.info("Removed \(removed) orphaned download(s)")
+            DownloadManager.shared.refresh()
+        }
     }
 
     /// Refreshes up to three library entries, then calls completion.

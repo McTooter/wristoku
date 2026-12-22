@@ -3,11 +3,20 @@
 
 This is a faithful Python mirror of the Swift implementation (same Huffman
 construction, same decode loop). It runs against raw DEFLATE streams produced
-by zlib at every level and against a real compressed entry from Aidoku.ipa.
+by zlib at every level and against real compressed ZIP entries.
+
+Usage:
+    python Tools/validate_inflate.py [path/to/archive.ipa-or-zip]
+
+When no archive is given (or the path does not exist), the real-entry check
+uses a ZIP built on the fly, so the script runs on any machine.
 It validates the algorithm, not the Swift syntax.
 """
 
+import io
+import os
 import random
+import sys
 import zipfile
 import zlib
 
@@ -196,27 +205,43 @@ def main():
             assert result == sample, f"mismatch level={level} len={len(sample)}"
             tested += 1
 
-    # Real-world deflate stream: an entry from the supplied Aidoku IPA.
-    ipa = r"C:\Users\Admin\Downloads\Aidoku.ipa"
-    with zipfile.ZipFile(ipa) as archive:
-        for name in ["Payload/Aidoku.app/popup.css", "Payload/Aidoku.app/popup.js",
-                     "Payload/Aidoku.app/en.lproj/Localizable.strings"]:
+    # Real-world deflate streams: entries from a supplied IPA/ZIP when one is
+    # given, otherwise from a ZIP assembled here (same code path as a CBZ).
+    archive_path = sys.argv[1] if len(sys.argv) > 1 else None
+    if archive_path and os.path.exists(archive_path):
+        archive_file = open(archive_path, "rb")
+        archive = zipfile.ZipFile(archive_file)
+        names = archive.namelist()
+    else:
+        if archive_path:
+            print(f"note: {archive_path} not found, using a generated ZIP instead")
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as builder:
+            builder.writestr("chapter/page-001.txt", b"<html><body>page one</body></html>" * 400)
+            builder.writestr("chapter/page-002.css", b"body { color: #111; }" * 900)
+            builder.writestr("chapter/page-003.json", ('{"title": "chapter", "pages": 3}' * 300).encode())
+        buffer.seek(0)
+        archive_file = buffer
+        archive = zipfile.ZipFile(archive_file)
+        names = archive.namelist()
+
+    with archive:
+        for name in names:
             info = archive.getinfo(name)
-            if info.compress_type != zipfile.ZIP_DEFLATED:
+            if info.compress_type != zipfile.ZIP_DEFLATED or info.file_size == 0:
                 continue
-            with open(ipa, "rb") as handle:
-                handle.seek(info.header_offset)
-                header = handle.read(30)
-                name_len = int.from_bytes(header[26:28], "little")
-                extra_len = int.from_bytes(header[28:30], "little")
-                handle.seek(info.header_offset + 30 + name_len + extra_len)
-                compressed = handle.read(info.compress_size)
+            archive_file.seek(info.header_offset)
+            header = archive_file.read(30)
+            name_len = int.from_bytes(header[26:28], "little")
+            extra_len = int.from_bytes(header[28:30], "little")
+            archive_file.seek(info.header_offset + 30 + name_len + extra_len)
+            compressed = archive_file.read(info.compress_size)
             expected = archive.read(name)
             result = inflate(compressed, expected=len(expected))
             assert result == expected, f"real entry mismatch: {name}"
             tested += 1
 
-    print(f"OK: {tested} DEFLATE streams inflated correctly (zlib levels 0-9 + real IPA entries)")
+    print(f"OK: {tested} DEFLATE streams inflated correctly (zlib levels 0-9 + real ZIP entries)")
 
 
 if __name__ == "__main__":

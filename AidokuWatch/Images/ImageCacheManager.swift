@@ -181,6 +181,9 @@ final class ImageCacheManager {
         let archive: ZipArchive
         if let existing = archives[key] {
             archive = existing
+            // Real LRU order: a cache hit moves the archive to the end.
+            archiveOrder.removeAll { $0 == key }
+            archiveOrder.append(key)
         } else {
             archive = try ZipArchive(url: archiveURL)
             archives[key] = archive

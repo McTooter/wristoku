@@ -99,8 +99,14 @@ final class MangaRepository {
     }
 
     func deleteManga(id: String) {
+        // Remove downloaded page files first: deleting only the rows would
+        // leave orphaned bytes on disk with nothing left to reference them.
+        for chapter in chapters(mangaID: id) {
+            DownloadStore.shared.delete(mangaID: id, chapterID: chapter.id)
+        }
         let tables = ["manga", "chapters", "library", "manga_progress",
-                      "chapter_progress", "manga_categories", "history", "updates", "tracks"]
+                      "chapter_progress", "manga_categories", "history",
+                      "reading_sessions", "updates", "tracks", "downloads"]
         do {
             try db.transaction { connection in
                 for table in tables {

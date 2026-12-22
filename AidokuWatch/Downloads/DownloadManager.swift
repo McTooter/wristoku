@@ -181,6 +181,9 @@ final class DownloadManager: ObservableObject {
         if job.pages.isEmpty {
             queue.append(chapterID)
         } else {
+            // Keep the concurrency cap honest: this job is active again even
+            // though it does not go through `pump()`.
+            job.started = true
             update(job, state: .downloading)
             downloadNext(job)
         }
@@ -344,8 +347,11 @@ final class DownloadManager: ObservableObject {
 
     /// Applies the user's download quality before writing (Watch Optimized
     /// downsamples to the display size to save scarce storage).
-    private func prepared(_ data: Data, isImage: Bool) -> Data {
-        guard isImage, SettingsManager.shared.settings.downloadQuality == .downsampled else {
+    ///
+    /// Runs on `fileQueue`: decoding and re-encoding a page is exactly the kind
+    /// of work that must never block the watch's main thread.
+    private func prepared(_ data: Data, isImage: Bool, quality: DownloadQuality) -> Data {
+        guard isImage, quality == .downsampled else {
             return data
         }
         let maxPixel = max(Platform.screenPixelSize.width, Platform.screenPixelSize.height)
@@ -357,9 +363,12 @@ final class DownloadManager: ObservableObject {
     }
 
     private func write(_ data: Data, to destination: URL, job: Job, isImage: Bool) {
-        let finalData = prepared(data, isImage: isImage)
+        // Capture the setting on the caller's (main) queue; the heavy work
+        // below happens on fileQueue.
+        let quality = SettingsManager.shared.settings.downloadQuality
         fileQueue.async {
             do {
+                let finalData = self.prepared(data, isImage: isImage, quality: quality)
                 try FileManager.default.createDirectory(at: destination.deletingLastPathComponent(),
                                                         withIntermediateDirectories: true)
                 try finalData.write(to: destination, options: .atomic)

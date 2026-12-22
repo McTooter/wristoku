@@ -61,7 +61,7 @@ enum FileStore {
 
     /// Free space in bytes that the app may use without risking eviction.
     static func availableDiskSpace() -> Int64 {
-        var home = URL(fileURLWithPath: NSHomeDirectory())
+        let home = URL(fileURLWithPath: NSHomeDirectory())
         if let values = try? home.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]),
            let capacity = values.volumeAvailableCapacityForImportantUsage {
             return capacity
