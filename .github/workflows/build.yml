@@ -40,9 +40,9 @@ jobs:
 
   watchos:
     name: watchOS IPA
-    # macos-13 was retired by GitHub in December 2025; macos-15 is the
-    # current arm64 image with a watchOS SDK.
-    runs-on: macos-15
+    # macos-13 was retired by GitHub in December 2025. macos-15-intel is
+    # the supported x86_64 macOS 15 image and avoids the congested arm64 pool.
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
 
