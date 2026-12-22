@@ -67,8 +67,9 @@ patches the shared scheme. It needs no third-party Python packages.
 `.github/workflows/build.yml` is the only place this project compiles without a local Mac:
 
 - **validate** (ubuntu): `Tools/check_swift_syntax.py` (tree-sitter Swift grammar),
-  `Tools/validate_inflate.py` (DEFLATE mirror) and a check that regenerating the Xcode
-  project produces no diff.
+  `Tools/validate_inflate.py` (DEFLATE mirror), a check that regenerating the Xcode
+  project produces no diff, and `Tools/check_project_refs.py` (every pbxproj ID
+  resolves and every file reference is attached to a group).
 - **watchos** (macos-15): `xcodebuild -sdk watchsimulator -destination 'generic/platform=watchOS Simulator' CODE_SIGNING_ALLOWED=NO build`.
 
 Push to GitHub and the workflow runs on every push to `main` and every pull request. To run

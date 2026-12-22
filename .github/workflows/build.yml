@@ -35,6 +35,9 @@ jobs:
           python Tools/generate_xcodeproj.py
           git diff --exit-code AidokuWatch.xcodeproj
 
+      - name: Check every project reference resolves
+        run: python Tools/check_project_refs.py
+
   watchos:
     name: watchOS build
     runs-on: macos-15
