@@ -88,9 +88,9 @@ first one).
 
 ## Known build caveats
 
-1. **App icon images are placeholders.** `Assets.xcassets/AppIcon.appiconset` declares the slots
-   but contains no PNGs, so Xcode shows an icon warning. Installation for development works;
-   App Store submission requires real artwork.
+1. **App icon is generated artwork.** `Tools/make_app_icon.py` draws the single-size watchOS
+   icon (`AppIcon.png`, 1024x1024, no alpha). It is real artwork, not a placeholder, but it is
+   simple by design - replace it before App Store submission if you want something bespoke.
 2. **No companion iPhone app.** The watch app is watch-only. WatchConnectivity features
    activate only if an iPhone app implementing the protocol is installed (see
    `docs/SYNC_PROTOCOL.md`).
