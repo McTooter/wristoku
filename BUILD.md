@@ -62,6 +62,20 @@ python3 Tools/generate_xcodeproj.py
 The generator scans `AidokuWatch/`, rebuilds `project.pbxproj` with deterministic UUIDs and
 patches the shared scheme. It needs no third-party Python packages.
 
+## 5. Continuous integration (GitHub Actions)
+
+`.github/workflows/build.yml` is the only place this project compiles without a local Mac:
+
+- **validate** (ubuntu): `Tools/check_swift_syntax.py` (tree-sitter Swift grammar),
+  `Tools/validate_inflate.py` (DEFLATE mirror) and a check that regenerating the Xcode
+  project produces no diff.
+- **watchos** (macos-15): `xcodebuild -sdk watchsimulator -destination 'generic/platform=watchOS Simulator' CODE_SIGNING_ALLOWED=NO build`.
+
+Push to GitHub and the workflow runs on every push to `main` and every pull request. To run
+the same checks locally: `python Tools/check_swift_syntax.py` and
+`python Tools/validate_inflate.py` (needs `pip install tree_sitter tree_sitter_swift` for the
+first one).
+
 ## Build configuration notes
 
 - `WATCHOS_DEPLOYMENT_TARGET = 8.0` (Series 3 support). Do not raise it without a fallback.

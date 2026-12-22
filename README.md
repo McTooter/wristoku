@@ -17,7 +17,8 @@ categories, trackers, notifications, `.aib` backup import and WatchConnectivity 
 
 - **Library** - covers, unread counts, progress, continue reading, favorites, categories,
   search, sorting and filters.
-- **Browse** - installed sources: local CBZ/EPUB, Komga, Kavita and Suwayomi.
+- **Browse** - installed sources: local CBZ/EPUB, Komga, Kavita, Suwayomi and OPDS catalogs
+  (Calibre content server, Komga `/opds`, Kavita, COPS...).
 - **Reader** - full screen, paged (LTR/RTL) or vertical, previous/next chapter, page counter,
   double-tap zoom and pan, image downsampling, two-level caching, resume, retry.
 - **Downloads** - queue, progress, pause/resume, storage-aware, offline reading, cleanup.
@@ -47,7 +48,7 @@ AidokuWatch/
   Models/                    Manga, Chapter, LibraryEntry, progress, downloads...
   Storage/                   SQLite wrapper, schema migrations, file locations
   Repositories/              MangaRepository, ChapterManager, LibraryManager, History...
-  Sources/                   source protocol + Local/Komga/Kavita/Suwayomi adapters
+  Sources/                   source protocol + Local/Komga/Kavita/Suwayomi/OPDS adapters
   Archive/                   pure-Swift DEFLATE, ZIP/CBZ reader, EPUB, ComicInfo
   Images/                    downsampling, memory+disk cache, async cover views
   Reader/                    reader engine and paged/webtoon UI
@@ -70,6 +71,14 @@ open AidokuWatch.xcodeproj
 ```
 
 Full steps: [BUILD.md](BUILD.md) and [INSTALL.md](INSTALL.md).
+
+## Continuous integration
+
+`.github/workflows/build.yml` runs on GitHub: a Linux job parses every Swift file with the
+tree-sitter Swift grammar, validates the DEFLATE implementation and checks that the Xcode
+project is in sync with the file tree; a macOS job builds the watchOS simulator target with
+`xcodebuild`. Locally (any OS with Python 3): `python Tools/check_swift_syntax.py` and
+`python Tools/validate_inflate.py`.
 
 ## Third-party code
 

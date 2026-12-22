@@ -97,7 +97,7 @@ struct DownloadsView: View {
                     Text(Format.bytes(record.bytes)).font(.system(size: 9)).foregroundColor(.secondary)
                 }
             }
-            .contextMenu {
+            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                 Button { downloads.delete(chapterID: record.chapterID) } label: {
                     Label("Delete", systemImage: "trash")
                 }

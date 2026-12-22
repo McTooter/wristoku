@@ -229,7 +229,7 @@ struct LibraryFilter: Equatable {
         }
     }
 
-    enum Sort: String, CaseIterable {
+    enum Sort: String, CaseIterable, Codable {
         case title, dateAdded, lastOpened, lastUpdated, unread
 
         var label: String {

@@ -3,11 +3,16 @@
 ## What was verified while building this project
 
 - The supplied IPA was unpacked and analyzed (see [AIDOKU_ANALYSIS.md](AIDOKU_ANALYSIS.md)).
-- All Swift sources parsed cleanly with the tree-sitter Swift grammar (the only reported nodes
-  are a known grammar limitation around the empty tuple `()`), and passed a bracket-balance check.
+- All 81 Swift sources parse cleanly with the tree-sitter Swift grammar
+  (`Tools/check_swift_syntax.py`); the grammar's known empty-tuple `()` limitation is filtered
+  explicitly and any other error fails the check.
 - The DEFLATE algorithm used by `Archive/Inflater.swift` was mirrored line-by-line in Python and
-  validated against 63 streams: zlib levels 0-9 and real compressed entries from the supplied IPA
-  (`Tools/validate_inflate.py`).
+  validated against 63 streams: zlib levels 0-9 and real compressed ZIP entries
+  (`Tools/validate_inflate.py`, which also accepts an IPA/ZIP path and otherwise builds one).
+- Regenerating the Xcode project from the file tree produces no diff
+  (`Tools/generate_xcodeproj.py`).
+- GitHub Actions (`.github/workflows/build.yml`) runs the three checks above plus a real
+  `xcodebuild` watchOS simulator build on a macOS runner.
 - The generated `project.pbxproj`, scheme, workspace, `Info.plist` and asset catalog JSON were
   validated structurally.
 - APIs newer than watchOS 8 were audited and either removed or placed behind `#available`.

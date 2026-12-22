@@ -29,13 +29,13 @@ struct MangaCategorySheet: View {
                             }
                         }
                     }
-                    .contextMenu {
+                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                         Button {
                             CategoryManager.shared.delete(id: category.id)
                             categories = CategoryManager.shared.all()
                             selected = Set(CategoryManager.shared.categories(for: mangaID).map { $0.id })
                         } label: {
-                            Label("Delete Category", systemImage: "trash")
+                            Label("Delete", systemImage: "trash")
                         }
                     }
                 }

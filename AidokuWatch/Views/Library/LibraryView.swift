@@ -31,13 +31,15 @@ struct LibraryView: View {
                 NavigationLink(destination: MangaDetailView(manga: entry.manga)) {
                     libraryRow(entry)
                 }
-                .contextMenu {
+                .swipeActions(edge: .leading, allowsFullSwipe: false) {
                     Button {
                         manager.toggleFavorite(entry)
                     } label: {
                         Label(entry.favorite ? "Unfavorite" : "Favorite",
-                              systemName: entry.favorite ? "heart.slash" : "heart")
+                              systemImage: entry.favorite ? "heart.slash" : "heart")
                     }
+                }
+                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                     Button {
                         manager.remove(entry)
                     } label: {

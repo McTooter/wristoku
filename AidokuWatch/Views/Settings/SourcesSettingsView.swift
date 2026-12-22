@@ -18,7 +18,7 @@ struct SourcesSettingsView: View {
                         }
                     }
                 }
-                .contextMenu {
+                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                     if record.type != SourceType.local.rawValue {
                         Button {
                             sourceManager.removeSource(key: record.key)

@@ -108,17 +108,19 @@ struct MangaDetailView: View {
                 }
             }
         }
-        .contextMenu {
+        .swipeActions(edge: .leading, allowsFullSwipe: false) {
             if model.completedIDs.contains(chapter.id) {
-                Button { model.markUnread(chapter) } label: { Label("Mark Unread", systemImage: "circle") }
+                Button { model.markUnread(chapter) } label: { Label("Unread", systemImage: "circle") }
             } else {
-                Button { model.markRead(chapter) } label: { Label("Mark Read", systemImage: "checkmark") }
+                Button { model.markRead(chapter) } label: { Label("Read", systemImage: "checkmark") }
             }
+        }
+        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             if model.isDownloaded(chapter) {
                 Button {
                     DownloadManager.shared.delete(chapterID: chapter.id)
                 } label: {
-                    Label("Delete Download", systemImage: "trash")
+                    Label("Delete", systemImage: "trash")
                 }
             } else {
                 Button { model.download(chapter) } label: {

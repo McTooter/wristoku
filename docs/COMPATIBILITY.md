@@ -36,7 +36,8 @@ Status legend:
 
 | Feature | Status | Notes |
 |---|---|---|
-| Browse installed sources | Done | Local, Komga, Kavita, Suwayomi. |
+| Browse installed sources | Done | Local, Komga, Kavita, Suwayomi, OPDS. |
+| OPDS catalogs | Done | `OPDSSource`: any OPDS 1.x feed (Calibre content server, Komga `/opds/v1.2`, Kavita `/api/opds`, COPS). Navigation entries browse sub-catalogs, acquisition entries read as CBZ/EPUB/images, OpenSearch is used for search when the catalog advertises it. |
 | Popular / latest lists | Done | Depends on source support (`supportsPopular/Latest`). |
 | Search by title | Done | Source search where supported; local Suwayomi filters its library. |
 | Manga details + cover | Done | Remote cover downloaded with the source's auth and cached. |

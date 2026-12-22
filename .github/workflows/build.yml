@@ -1,0 +1,55 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Swift syntax + DEFLATE + project sync
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the Swift grammar
+        run: pip install tree_sitter tree_sitter_swift
+
+      - name: Parse every Swift file
+        run: python Tools/check_swift_syntax.py
+
+      - name: Validate the DEFLATE algorithm
+        run: python Tools/validate_inflate.py
+
+      - name: Verify the Xcode project matches the file tree
+        run: |
+          python Tools/generate_xcodeproj.py
+          git diff --exit-code AidokuWatch.xcodeproj
+
+  watchos:
+    name: watchOS build
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk watchsimulator --show-sdk-version
+
+      - name: Build for the watchOS simulator (no signing)
+        run: |
+          xcodebuild -project AidokuWatch.xcodeproj -scheme AidokuWatch \
+            -sdk watchsimulator \
+            -destination 'generic/platform=watchOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build

@@ -38,7 +38,7 @@ struct HistoryView: View {
                     Spacer(minLength: 0)
                 }
             }
-            .contextMenu {
+            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                 Button {
                     ReadingHistoryManager.shared.delete(entryID: entry.id)
                     reload()
